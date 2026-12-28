@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premios Respeto 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #0a0a0a; /* Deep black */
+            color: #ffffff;
+        }
+        
+        .mk-border {
+            border: 2px solid #eab308; /* Tailwind yellow-500 */
+            box-shadow: 0 0 10px rgba(234, 179, 8, 0.2);
+        }
+
+        .mk-input {
+            background-color: #171717;
+            border: 2px solid #262626;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .mk-input:focus {
+            outline: none;
+            border-color: #eab308;
+            box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
+        }
+
+        .mk-btn {
+            background: linear-gradient(45deg, #ca8a04, #eab308);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .mk-btn:hover {
+            background: linear-gradient(45deg, #eab308, #facc15);
+            transform: scale(1.02);
+        }
+
+        .mk-btn:active {
+            transform: scale(0.98);
+        }
+
+        .table-row-hover:hover {
+            background-color: rgba(234, 179, 8, 0.1);
+        }
+
+        /* Custom Scrollbar for the leaderboard */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171717; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #eab308; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ca8a04; 
+        }
+
+        /* Ocultar barra de scroll nativa en el carrusel de tarjetas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Estilo Mortal Kombat para las Kombat Kards */
+        .kombat-card {
+            background: linear-gradient(145deg, #141414 0%, #0a0a0a 100%);
+            border: 2px solid rgba(234, 179, 8, 0.65);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7), inset 0 0 12px rgba(234, 179, 8, 0.06);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .kombat-card:hover {
+            transform: translateY(-4px);
+            border-color: #facc15;
+            box-shadow: 0 8px 22px rgba(234, 179, 8, 0.25), inset 0 0 16px rgba(234, 179, 8, 0.12);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Header -->
+    <header class="text-center mb-10">
+        <h1 class="text-5xl md:text-7xl font-bold tracking-widest text-yellow-500 uppercase drop-shadow-[0_0_15px_rgba(234,179,8,0.5)]">
+            Premios Respeto 2026
+        </h1>
+        <h2 class="text-2xl md:text-3xl text-neutral-400 tracking-widest mt-2 uppercase">
+            La Respeto
+        </h2>
+    </header>
+
+    <!-- Sección de Estadísticas de la Temporada (Kombat Kards) -->
+    <section id="statsSection" class="w-full max-w-6xl mx-auto mb-12 mk-border bg-neutral-900/95 p-5 md:p-7 rounded-lg relative overflow-hidden">
+        <!-- Esquina decorativa MK -->
+        <div class="absolute top-0 left-0 w-14 h-14 bg-yellow-500 transform -translate-x-7 -translate-y-7 rotate-45 opacity-20"></div>
+
+        <!-- Encabezado y Controles de Vista / Búsqueda -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-800 pb-4 mb-6">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-yellow-500 text-2xl">⚔️</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-yellow-500 uppercase tracking-widest">
+                        Estadísticas Temporada 2026 — Kombat Kards
+                    </h3>
+                </div>
+                <p class="text-neutral-500 text-xs md:text-sm uppercase tracking-widest mt-1">
+                    Goles, Asistencias, Historial (G / E / P) y % de Asistencia
+                </p>
+            </div>
+
+            <!-- Buscador rápido y botón alternador de vista -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="statsSearchInput" 
+                        placeholder="Buscar jugador..." 
+                        class="mk-input w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded uppercase tracking-wider placeholder:normal-case"
+                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+
+                <button 
+                    type="button" 
+                    id="toggleStatsViewBtn" 
+                    class="bg-neutral-800 hover:bg-yellow-500 text-yellow-500 hover:text-black border border-yellow-500/60 font-bold text-sm uppercase tracking-widest px-4 py-2 rounded transition-all duration-200 flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+                >
+                    <span id="toggleStatsViewIcon">⊞</span>
+                    <span id="toggleStatsViewText">Ver todos</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor del Carrusel / Cuadrícula -->
+        <div class="relative">
+            <!-- Flecha Izquierda (Desktop - Modo Carrusel) -->
+            <button 
+                type="button" 
+                id="statsPrevBtn" 
+                aria-label="Anterior"
+                class="hidden md:flex items-center justify-center absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-black/95 hover:bg-yellow-500 text-yellow-500 hover:text-black border-2 border-yellow-500 rounded-full shadow-[0_0_15px_rgba(234,179,8,0.4)] transition-all duration-200 cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <!-- Tarjetas de Jugadores -->
+            <div 
+                id="playerCardsContainer" 
+                class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 no-scrollbar"
+            >
+                <!-- Las tarjetas se generan automáticamente desde JavaScript -->
+            </div>
+
+            <!-- Flecha Derecha (Desktop - Modo Carrusel) -->
+            <button 
+                type="button" 
+                id="statsNextBtn" 
+                aria-label="Siguiente"
+                class="hidden md:flex items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-black/95 hover:bg-yellow-500 text-yellow-500 hover:text-black border-2 border-yellow-500 rounded-full shadow-[0_0_15px_rgba(234,179,8,0.4)] transition-all duration-200 cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Controles de Carrusel para Celular -->
+        <div id="mobileCarouselControls" class="flex md:hidden justify-between items-center gap-2 mt-4 pt-3 border-t border-neutral-800/70">
+            <button type="button" id="statsPrevMobileBtn" class="bg-neutral-800 active:bg-yellow-500 text-yellow-500 active:text-black border border-yellow-500/50 px-3 py-2 rounded text-xs font-bold uppercase tracking-widest">
+                ◀ Anterior
+            </button>
+            <span class="text-neutral-500 text-xs uppercase tracking-widest">Desliza para ver más</span>
+            <button type="button" id="statsNextMobileBtn" class="bg-neutral-800 active:bg-yellow-500 text-yellow-500 active:text-black border border-yellow-500/50 px-3 py-2 rounded text-xs font-bold uppercase tracking-widest">
+                Siguiente ▶
+            </button>
+        </div>
+
+        <!-- Mensaje cuando la búsqueda no arroja resultados -->
+        <div id="statsEmptySearch" class="hidden text-center py-8 text-neutral-500 uppercase tracking-widest">
+            No se encontraron jugadores con ese nombre.
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main id="mainContainer" class="w-full max-w-xl mx-auto grid grid-cols-1 gap-10 relative transition-all duration-500">
+        
+        <!-- Notification Modal / Banner -->
+        <div id="notification" class="hidden absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full w-full max-w-md z-50 p-4 text-center font-bold tracking-wider rounded-b-lg border-b-4 shadow-2xl transition-all duration-300">
+            <span id="notif-text">Mensaje</span>
+        </div>
+
+        <!-- Left Column: Voting Form -->
+        <section class="mk-border p-6 md:p-8 bg-neutral-900 rounded-lg relative overflow-hidden">
+            <!-- Decorative corner -->
+            <div class="absolute top-0 right-0 w-16 h-16 bg-yellow-500 transform translate-x-8 -translate-y-8 rotate-45 opacity-20"></div>
+            
+            <h3 class="text-3xl font-bold text-yellow-500 mb-6 uppercase border-b border-neutral-800 pb-2">
+                Emite tu Voto
+            </h3>
+
+            <!-- Success State -->
+            <div id="voteSuccess" class="hidden">
+                <div class="flex flex-col items-center justify-center py-12 text-center animate-fade-in">
+                    <div class="text-yellow-500 text-7xl mb-4 drop-shadow-[0_0_15px_rgba(234,179,8,0.5)]">🔥</div>
+                    <h4 class="text-3xl font-bold uppercase tracking-widest text-white mb-2">¡Voto Registrado! — FINISH HIM</h4>
+                    <p class="text-neutral-400 text-lg uppercase tracking-wide">Tus elegidos han sido enviados al torneo.</p>
+                    <button id="voteAgainBtn" type="button" class="mt-8 text-neutral-500 underline text-sm tracking-widest uppercase hover:text-yellow-500 transition-colors">
+                        Modificar mi voto
+                    </button>
+                </div>
+            </div>
+
+            <form id="votingForm" onsubmit="return false;" class="space-y-6">
+                <!-- User ID -->
+                <div>
+                    <label class="block text-neutral-400 mb-1 uppercase tracking-wider text-sm">Tu Nombre</label>
+                    <select id="voterName" required class="mk-input w-full p-3 text-lg rounded">
+                        <option value="" disabled selected>Selecciona tu nombre...</option>
+                        <option value="Agusan">Agusan</option>
+                        <option value="Angel">Angel</option>
+                        <option value="Aquiles">Aquiles</option>
+                        <option value="Chris">Chris</option>
+                        <option value="Cuchu">Cuchu</option>
+                        <option value="Delirio">Delirio</option>
+                        <option value="Facu">Facu</option>
+                        <option value="Fede">Fede</option>
+                        <option value="Fran">Fran</option>
+                        <option value="Manu">Manu</option>
+                        <option value="Mati vila">Mati vila</option>
+                        <option value="Mati Vildosa">Mati Vildosa</option>
+                        <option value="Maxi">Maxi</option>
+                        <option value="Nacho">Nacho</option>
+                        <option value="Prepu">Prepu</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>🧤</span> Arquero del Año
+                    </h4>
+                    
+                    <!-- Video Placeholder para Arquero -->
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Video de Arqueros<br>Iframe YouTube</p>
+                    </div>
+
+                    <div>
+                        <select id="arquero" required class="mk-input w-full p-3 text-lg rounded">
+                            <option value="" disabled selected>Selecciona al mejor arquero...</option>
+                            <option value="Chris">Chris</option>
+                            <option value="Facu">Facu</option>
+                            <option value="Fede">Fede</option>
+                            <option value="Fran">Fran</option>
+                            <option value="Mati">Mati</option>
+                            <option value="Nacho">Nacho</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>🚀</span> Premio Puskas (Mejor Gol)
+                    </h4>
+                    
+                    <!-- Video Placeholder para Puskas -->
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Mejores Goles<br>Iframe YouTube</p>
+                    </div>
+
+                    <div>
+                        <select id="puskas" required class="mk-input w-full p-3 text-lg rounded">
+                            <option value="" disabled selected>Selecciona el mejor gol...</option>
+                            <option value="Agusan">Agusan</option>
+                            <option value="Angel">Angel</option>
+                            <option value="Aquiles">Aquiles</option>
+                            <option value="Chris">Chris</option>
+                            <option value="Cuchu">Cuchu</option>
+                            <option value="Delirio">Delirio</option>
+                            <option value="Facu">Facu</option>
+                            <option value="Fede">Fede</option>
+                            <option value="Fran">Fran</option>
+                            <option value="Manu">Manu</option>
+                            <option value="Mati vila">Mati vila</option>
+                            <option value="Mati Vildosa">Mati Vildosa</option>
+                            <option value="Maxi">Maxi</option>
+                            <option value="Nacho">Nacho</option>
+                            <option value="Prepu">Prepu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>❌</span> El Errado del Año
+                    </h4>
+                    
+                    <!-- Video Placeholder para Errado -->
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Peores Errados<br>Iframe YouTube</p>
+                    </div>
+
+                    <div>
+                        <select id="errado" required class="mk-input w-full p-3 text-lg rounded">
+                            <option value="" disabled selected>Selecciona el peor errado...</option>
+                            <option value="Agusan">Agusan</option>
+                            <option value="Angel">Angel</option>
+                            <option value="Aquiles">Aquiles</option>
+                            <option value="Chris">Chris</option>
+                            <option value="Cuchu">Cuchu</option>
+                            <option value="Delirio">Delirio</option>
+                            <option value="Facu">Facu</option>
+                            <option value="Fede">Fede</option>
+                            <option value="Fran">Fran</option>
+                            <option value="Manu">Manu</option>
+                            <option value="Mati vila">Mati vila</option>
+                            <option value="Mati Vildosa">Mati Vildosa</option>
+                            <option value="Maxi">Maxi</option>
+                            <option value="Nacho">Nacho</option>
+                            <option value="Prepu">Prepu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <p class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>🏆</span> Balón de Oro — Tus 5 Nominados
+                    </p>
+                    
+                    <!-- 1st Place -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-yellow-500 text-black font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">1</div>
+                        <div class="flex-grow">
+                            <select id="pos1" required class="mk-input w-full p-3 rounded">
+                                <option value="" disabled selected>1er Puesto (5 pts)</option>
+                                <option value="Agusan">Agusan</option>
+                                <option value="Angel">Angel</option>
+                                <option value="Aquiles">Aquiles</option>
+                                <option value="Chris">Chris</option>
+                                <option value="Cuchu">Cuchu</option>
+                                <option value="Delirio">Delirio</option>
+                                <option value="Facu">Facu</option>
+                                <option value="Fede">Fede</option>
+                                <option value="Fran">Fran</option>
+                                <option value="Manu">Manu</option>
+                                <option value="Mati vila">Mati vila</option>
+                                <option value="Mati Vildosa">Mati Vildosa</option>
+                                <option value="Maxi">Maxi</option>
+                                <option value="Nacho">Nacho</option>
+                                <option value="Prepu">Prepu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 2nd Place -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-neutral-300 text-black font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">2</div>
+                        <div class="flex-grow">
+                            <select id="pos2" required class="mk-input w-full p-3 rounded">
+                                <option value="" disabled selected>2do Puesto (4 pts)</option>
+                                <option value="Agusan">Agusan</option>
+                                <option value="Angel">Angel</option>
+                                <option value="Aquiles">Aquiles</option>
+                                <option value="Chris">Chris</option>
+                                <option value="Cuchu">Cuchu</option>
+                                <option value="Delirio">Delirio</option>
+                                <option value="Facu">Facu</option>
+                                <option value="Fede">Fede</option>
+                                <option value="Fran">Fran</option>
+                                <option value="Manu">Manu</option>
+                                <option value="Mati vila">Mati vila</option>
+                                <option value="Mati Vildosa">Mati Vildosa</option>
+                                <option value="Maxi">Maxi</option>
+                                <option value="Nacho">Nacho</option>
+                                <option value="Prepu">Prepu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 3rd Place -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-700 text-white font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">3</div>
+                        <div class="flex-grow">
+                            <select id="pos3" required class="mk-input w-full p-3 rounded">
+                                <option value="" disabled selected>3er Puesto (3 pts)</option>
+                                <option value="Agusan">Agusan</option>
+                                <option value="Angel">Angel</option>
+                                <option value="Aquiles">Aquiles</option>
+                                <option value="Chris">Chris</option>
+                                <option value="Cuchu">Cuchu</option>
+                                <option value="Delirio">Delirio</option>
+                                <option value="Facu">Facu</option>
+                                <option value="Fede">Fede</option>
+                                <option value="Fran">Fran</option>
+                                <option value="Manu">Manu</option>
+                                <option value="Mati vila">Mati vila</option>
+                                <option value="Mati Vildosa">Mati Vildosa</option>
+                                <option value="Maxi">Maxi</option>
+                                <option value="Nacho">Nacho</option>
+                                <option value="Prepu">Prepu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 4th Place -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-neutral-800 text-neutral-400 font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl border border-neutral-700">4</div>
+                        <div class="flex-grow">
+                            <select id="pos4" required class="mk-input w-full p-3 rounded">
+                                <option value="" disabled selected>4to Puesto (2 pts)</option>
+                                <option value="Agusan">Agusan</option>
+                                <option value="Angel">Angel</option>
+                                <option value="Aquiles">Aquiles</option>
+                                <option value="Chris">Chris</option>
+                                <option value="Cuchu">Cuchu</option>
+                                <option value="Delirio">Delirio</option>
+                                <option value="Facu">Facu</option>
+                                <option value="Fede">Fede</option>
+                                <option value="Fran">Fran</option>
+                                <option value="Manu">Manu</option>
+                                <option value="Mati vila">Mati vila</option>
+                                <option value="Mati Vildosa">Mati Vildosa</option>
+                                <option value="Maxi">Maxi</option>
+                                <option value="Nacho">Nacho</option>
+                                <option value="Prepu">Prepu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 5th Place -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-neutral-800 text-neutral-400 font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl border border-neutral-700">5</div>
+                        <div class="flex-grow">
+                            <select id="pos5" required class="mk-input w-full p-3 rounded">
+                                <option value="" disabled selected>5to Puesto (1 pt)</option>
+                                <option value="Agusan">Agusan</option>
+                                <option value="Angel">Angel</option>
+                                <option value="Aquiles">Aquiles</option>
+                                <option value="Chris">Chris</option>
+                                <option value="Cuchu">Cuchu</option>
+                                <option value="Delirio">Delirio</option>
+                                <option value="Facu">Facu</option>
+                                <option value="Fede">Fede</option>
+                                <option value="Fran">Fran</option>
+                                <option value="Manu">Manu</option>
+                                <option value="Mati vila">Mati vila</option>
+                                <option value="Mati Vildosa">Mati Vildosa</option>
+                                <option value="Maxi">Maxi</option>
+                                <option value="Nacho">Nacho</option>
+                                <option value="Prepu">Prepu</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="mk-btn w-full text-black font-bold text-2xl uppercase tracking-widest py-4 mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
+                    FIGHT! (Votar)
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Column: Leaderboard -->
+        <section id="leaderboardSection" class="hidden mk-border p-6 md:p-8 bg-neutral-900 rounded-lg flex-col max-h-[800px]">
+            <div class="flex justify-between items-end border-b border-neutral-800 pb-2 mb-4">
+                <h3 class="text-3xl font-bold text-yellow-500 uppercase">
+                    Ranking Oficial
+                </h3>
+                <span class="text-neutral-500 text-sm tracking-widest uppercase">Actualización en vivo</span>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="flex-grow flex flex-col items-center justify-center text-yellow-500 opacity-70">
+                <svg class="animate-spin h-10 w-10 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="tracking-widest uppercase animate-pulse">Conectando al servidor...</p>
+            </div>
+
+            <!-- Table -->
+            <div id="leaderboardContainer" class="hidden flex-grow overflow-y-auto pr-2 pb-4">
+                
+                <!-- Balón de Oro -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">🏆</span> Mejor Jugador
+                    </h4>
+                    <table class="w-full text-left border-collapse mb-4">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Jugador</th>
+                                <th class="py-3 px-2 text-right">Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Rows will be injected here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Arquero del Año -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">🧤</span> Mejor Arquero
+                    </h4>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Arquero</th>
+                                <th class="py-3 px-2 text-right">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gkLeaderboardBody">
+                            <!-- Rows will be injected here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Puskas -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">🚀</span> Premio Puskas
+                    </h4>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Jugador</th>
+                                <th class="py-3 px-2 text-right">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="puskasLeaderboardBody">
+                            <!-- Rows will be injected here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Errado -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">❌</span> Errado del Año
+                    </h4>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Jugador</th>
+                                <th class="py-3 px-2 text-right">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="erradoLeaderboardBody">
+                            <!-- Rows will be injected here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Detalle de Votos y Reinicio (Solo Admin) -->
+                <div id="adminControlsSection" class="pt-6 border-t-2 border-neutral-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-bold text-yellow-500 uppercase tracking-widest flex items-center gap-2">
+                            <span>📜</span> Detalle de Votos (<span id="totalVotersCount">0</span>)
+                        </h4>
+                        <button type="button" id="askResetBtn" class="bg-red-950 hover:bg-red-800 text-red-300 border border-red-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded transition-colors cursor-pointer">
+                            Reiniciar Votación
+                        </button>
+                    </div>
+
+                    <!-- Confirmación inline para reiniciar votación -->
+                    <div id="confirmResetBox" class="hidden bg-red-950/80 border border-red-500 rounded p-3 mb-4 text-center">
+                        <p class="text-xs text-white uppercase tracking-wider mb-3">
+                            ¿Seguro que deseas borrar TODOS los votos registrados? Esta acción no se puede deshacer.
+                        </p>
+                        <div class="flex justify-center gap-3">
+                            <button type="button" id="cancelResetBtn" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded">
+                                Cancelar
+                            </button>
+                            <button type="button" id="confirmResetBtn" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded">
+                                Sí, Borrar Todo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="votesDetailList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Detalle individual de cada votante -->
+                    </div>
+                </div>
+                
+                <div id="emptyState" class="hidden text-center text-neutral-500 mt-10 uppercase tracking-widest">
+                    Aún no hay votos registrados.<br>¡Sé el primero!
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
+        <div class="mk-border bg-neutral-900 p-6 md:p-8 rounded-lg text-center max-w-sm w-full relative">
+            <h4 class="text-yellow-500 text-xl font-bold uppercase tracking-widest mb-6">Acceso Administrador</h4>
+            <input type="password" id="adminPassword" class="mk-input p-3 w-full mb-6 text-center text-xl tracking-widest rounded" placeholder="Contraseña">
+            <div class="flex gap-4">
+                <button id="cancelAdminBtn" class="bg-neutral-800 text-neutral-400 font-bold px-4 py-3 rounded uppercase w-1/2 hover:bg-neutral-700 transition-colors">Cancelar</button>
+                <button id="loginAdminBtn" class="bg-yellow-500 text-black font-bold px-4 py-3 rounded uppercase w-1/2 hover:bg-yellow-400 transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)]">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with hidden trigger -->
+    <footer class="mt-auto w-full text-center py-6 mt-10">
+        <button id="adminTrigger" class="text-neutral-800 hover:text-yellow-500 transition-colors duration-300 focus:outline-none" title="Admin">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+        </button>
+    </footer>
+
+    <!-- Firebase Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // ESTADÍSTICAS OFICIALES TEMPORADA 2026 ("KOMBAT KARDS")
+        // 22 jugadores ordenados por goles y rendimiento (incluye % de asistencia
+        // y partidos asistidos solo en los 15 jugadores con registro oficial)
+        // =========================================================================
+        const estadisticasJugadores = [
+            { nombre: "Prepu",        goles: 44, asistencias: 12, victorias: 2,  empates: 3, derrotas: 15, asistenciaPct: "87.10%", asistenciaNum: 87.10, partidosAsistidos: 27 },
+            { nombre: "Angel",        goles: 24, asistencias: 9,  victorias: 8,  empates: 1, derrotas: 6,  asistenciaPct: "61.29%", asistenciaNum: 61.29, partidosAsistidos: 19 },
+            { nombre: "Fede",         goles: 23, asistencias: 22, victorias: 11, empates: 2, derrotas: 7,  asistenciaPct: "87.10%", asistenciaNum: 87.10, partidosAsistidos: 27 },
+            { nombre: "Fran",         goles: 19, asistencias: 4,  victorias: 8,  empates: 0, derrotas: 4,  asistenciaPct: "85.71%", asistenciaNum: 85.71, partidosAsistidos: 18 },
+            { nombre: "Manu",         goles: 18, asistencias: 10, victorias: 4,  empates: 1, derrotas: 1,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Facu",         goles: 16, asistencias: 18, victorias: 7,  empates: 2, derrotas: 12, asistenciaPct: "93.55%", asistenciaNum: 93.55, partidosAsistidos: 29 },
+            { nombre: "Mati Vildosa", goles: 14, asistencias: 3,  victorias: 7,  empates: 3, derrotas: 8,  asistenciaPct: "77.42%", asistenciaNum: 77.42, partidosAsistidos: 24 },
+            { nombre: "Cuchu",        goles: 12, asistencias: 6,  victorias: 4,  empates: 1, derrotas: 5,  asistenciaPct: "51.61%", asistenciaNum: 51.61, partidosAsistidos: 16 },
+            { nombre: "SDF",          goles: 11, asistencias: 8,  victorias: 7,  empates: 2, derrotas: 1,  asistenciaPct: "54.84%", asistenciaNum: 54.84, partidosAsistidos: 17 },
+            { nombre: "Delirio",      goles: 10, asistencias: 15, victorias: 6,  empates: 1, derrotas: 8,  asistenciaPct: "70.97%", asistenciaNum: 70.97, partidosAsistidos: 22 },
+            { nombre: "Bordon",       goles: 9,  asistencias: 7,  victorias: 1,  empates: 2, derrotas: 2,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Maxi",         goles: 8,  asistencias: 8,  victorias: 6,  empates: 2, derrotas: 13, asistenciaPct: "83.87%", asistenciaNum: 83.87, partidosAsistidos: 26 },
+            { nombre: "Nacho",        goles: 8,  asistencias: 5,  victorias: 7,  empates: 3, derrotas: 13, asistenciaPct: "100.00%", asistenciaNum: 100.00, partidosAsistidos: 31 },
+            { nombre: "Agusan",       goles: 8,  asistencias: 6,  victorias: 5,  empates: 1, derrotas: 6,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Mateo",        goles: 5,  asistencias: 8,  victorias: 8,  empates: 2, derrotas: 4,  asistenciaPct: "69.57%", asistenciaNum: 69.57, partidosAsistidos: 16 },
+            { nombre: "Mati Vila",    goles: 3,  asistencias: 7,  victorias: 9,  empates: 2, derrotas: 4,  asistenciaPct: "70.97%", asistenciaNum: 70.97, partidosAsistidos: 22 },
+            { nombre: "Chris",        goles: 3,  asistencias: 1,  victorias: 6,  empates: 2, derrotas: 5,  asistenciaPct: "45.16%", asistenciaNum: 45.16, partidosAsistidos: 14 },
+            { nombre: "Agus",         goles: 3,  asistencias: 1,  victorias: 3,  empates: 0, derrotas: 2,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Lauti",        goles: 1,  asistencias: 4,  victorias: 4,  empates: 2, derrotas: 3,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Aquiles",      goles: 0,  asistencias: 0,  victorias: 8,  empates: 2, derrotas: 5,  asistenciaPct: "61.29%", asistenciaNum: 61.29, partidosAsistidos: 19 },
+            { nombre: "Jorgito",      goles: 0,  asistencias: 0,  victorias: 1,  empates: 0, derrotas: 0,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null },
+            { nombre: "Picchi",       goles: 0,  asistencias: 0,  victorias: 1,  empates: 1, derrotas: 2,  asistenciaPct: null,     asistenciaNum: null,  partidosAsistidos: null }
+        ];
+
+        // Lógica de renderizado, búsqueda y vista (Carrusel vs Cuadrícula) de Kombat Kards
+        const playerCardsContainer = document.getElementById('playerCardsContainer');
+        const statsSearchInput = document.getElementById('statsSearchInput');
+        const toggleStatsViewBtn = document.getElementById('toggleStatsViewBtn');
+        const toggleStatsViewText = document.getElementById('toggleStatsViewText');
+        const toggleStatsViewIcon = document.getElementById('toggleStatsViewIcon');
+        const statsPrevBtn = document.getElementById('statsPrevBtn');
+        const statsNextBtn = document.getElementById('statsNextBtn');
+        const statsPrevMobileBtn = document.getElementById('statsPrevMobileBtn');
+        const statsNextMobileBtn = document.getElementById('statsNextMobileBtn');
+        const mobileCarouselControls = document.getElementById('mobileCarouselControls');
+        const statsEmptySearch = document.getElementById('statsEmptySearch');
+
+        let isStatsGridView = false;
+
+        function renderPlayerCards(filterText = '') {
+            const query = filterText.trim().toLowerCase();
+            const filteredPlayers = estadisticasJugadores.filter(p =>
+                p.nombre.toLowerCase().includes(query)
+            );
+
+            playerCardsContainer.innerHTML = '';
+
+            if (filteredPlayers.length === 0) {
+                statsEmptySearch.classList.remove('hidden');
+                statsPrevBtn.classList.add('md:hidden');
+                statsPrevBtn.classList.remove('md:flex');
+                statsNextBtn.classList.add('md:hidden');
+                statsNextBtn.classList.remove('md:flex');
+                mobileCarouselControls.classList.add('hidden');
+                return;
+            }
+
+            statsEmptySearch.classList.add('hidden');
+
+            // Ajustar clases del contenedor según el modo de vista
+            if (isStatsGridView) {
+                playerCardsContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+                statsPrevBtn.classList.add('md:hidden');
+                statsPrevBtn.classList.remove('md:flex');
+                statsNextBtn.classList.add('md:hidden');
+                statsNextBtn.classList.remove('md:flex');
+                mobileCarouselControls.classList.add('hidden');
+            } else {
+                playerCardsContainer.className = 'flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 no-scrollbar';
+                statsPrevBtn.classList.remove('md:hidden');
+                statsPrevBtn.classList.add('md:flex');
+                statsNextBtn.classList.remove('md:hidden');
+                statsNextBtn.classList.add('md:flex');
+                mobileCarouselControls.classList.remove('hidden');
+            }
+
+            filteredPlayers.forEach(jugador => {
+                const rankIndex = estadisticasJugadores.findIndex(p => p.nombre === jugador.nombre) + 1;
+                const totalContribuciones = jugador.goles + jugador.asistencias;
+
+                // Bloque opcional de Asistencia a partidos (solo si el jugador tiene dato registrado)
+                let asistenciaBlockHTML = '';
+                if (jugador.asistenciaPct !== null && jugador.asistenciaNum !== null) {
+                    let textColorClass = 'text-red-400';
+                    let barColorClass = 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]';
+                    let borderColorClass = 'border-red-900/50';
+
+                    if (jugador.asistenciaNum >= 85) {
+                        textColorClass = 'text-emerald-400';
+                        barColorClass = 'bg-gradient-to-r from-emerald-500 to-yellow-400 shadow-[0_0_8px_rgba(16,185,129,0.5)]';
+                        borderColorClass = 'border-emerald-800/60';
+                    } else if (jugador.asistenciaNum >= 70) {
+                        textColorClass = 'text-yellow-400';
+                        barColorClass = 'bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.5)]';
+                        borderColorClass = 'border-yellow-700/60';
+                    } else if (jugador.asistenciaNum >= 60) {
+                        textColorClass = 'text-orange-400';
+                        barColorClass = 'bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.5)]';
+                        borderColorClass = 'border-orange-800/60';
+                    }
+
+                    const barWidth = Math.min(100, Math.max(0, jugador.asistenciaNum));
+
+                    asistenciaBlockHTML = `
+                        <div class="mt-2 bg-neutral-950/90 border ${borderColorClass} rounded p-2">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider mb-1">
+                                <span class="text-neutral-400">📅 Asistencia</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-neutral-500 font-semibold">${jugador.partidosAsistidos} PJ</span>
+                                    <span class="font-bold ${textColorClass}">${jugador.asistenciaPct}</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden border border-neutral-800">
+                                <div class="h-full ${barColorClass} rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('article');
+                card.className = `kombat-card rounded-lg p-4 relative overflow-hidden flex flex-col justify-between ${
+                    isStatsGridView ? 'w-full' : 'min-w-[265px] sm:min-w-[285px] snap-start shrink-0'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Insignias superiores de Rango y G+A -->
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="bg-yellow-500 text-black text-xs font-bold px-2 py-0.5 uppercase tracking-widest rounded-sm">
+                                #${rankIndex}
+                            </span>
+                            <span class="bg-neutral-800 text-yellow-400 border border-yellow-500/40 text-xs font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">
+                                ${totalContribuciones} G+A
+                            </span>
+                        </div>
+
+                        <!-- Nombre del jugador -->
+                        <div class="border-b border-neutral-800 pb-2 mb-3">
+                            <h4 class="text-2xl font-bold text-yellow-500 uppercase tracking-wider truncate" title="${jugador.nombre}">
+                                ${jugador.nombre}
+                            </h4>
+                        </div>
+
+                        <!-- Fila Superior: Goles y Asistencias -->
+                        <div class="grid grid-cols-2 gap-2 text-center mb-2">
+                            <div class="bg-neutral-950/90 border border-neutral-800 rounded p-2">
+                                <span class="block text-[11px] text-neutral-400 uppercase tracking-wider">⚽ Goles</span>
+                                <span class="text-2xl font-bold text-white">${jugador.goles}</span>
+                            </div>
+                            <div class="bg-neutral-950/90 border border-neutral-800 rounded p-2">
+                                <span class="block text-[11px] text-neutral-400 uppercase tracking-wider">🎯 Asist.</span>
+                                <span class="text-2xl font-bold text-yellow-400">${jugador.asistencias}</span>
+                            </div>
+                        </div>
+
+                        <!-- Fila Media: Historial G / E / P -->
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                            <div class="bg-neutral-950/90 border border-emerald-900/50 rounded p-1.5">
+                                <span class="block text-[10px] text-neutral-400 uppercase tracking-wider">🏆 G</span>
+                                <span class="text-lg font-bold text-emerald-400">${jugador.victorias}</span>
+                            </div>
+                            <div class="bg-neutral-950/90 border border-amber-900/50 rounded p-1.5">
+                                <span class="block text-[10px] text-neutral-400 uppercase tracking-wider">🤝 E</span>
+                                <span class="text-lg font-bold text-amber-300">${jugador.empates}</span>
+                            </div>
+                            <div class="bg-neutral-950/90 border border-red-900/50 rounded p-1.5">
+                                <span class="block text-[10px] text-neutral-400 uppercase tracking-wider">💀 P</span>
+                                <span class="text-lg font-bold text-red-400">${jugador.derrotas}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${asistenciaBlockHTML}
+                `;
+                playerCardsContainer.appendChild(card);
+            });
+        }
+
+        // Evento de búsqueda rápida por nombre
+        statsSearchInput.addEventListener('input', (e) => {
+            renderPlayerCards(e.target.value);
+        });
+
+        // Alternar entre Carrusel y Cuadrícula completa ("Ver todos")
+        toggleStatsViewBtn.addEventListener('click', () => {
+            isStatsGridView = !isStatsGridView;
+            if (isStatsGridView) {
+                toggleStatsViewText.textContent = 'Ver carrusel';
+                toggleStatsViewIcon.textContent = '⇄';
+            } else {
+                toggleStatsViewText.textContent = 'Ver todos';
+                toggleStatsViewIcon.textContent = '⊞';
+            }
+            renderPlayerCards(statsSearchInput.value);
+        });
+
+        // Navegación del carrusel con flechas
+        const scrollAmount = 300;
+        statsPrevBtn.addEventListener('click', () => {
+            playerCardsContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        statsNextBtn.addEventListener('click', () => {
+            playerCardsContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+        statsPrevMobileBtn.addEventListener('click', () => {
+            playerCardsContainer.scrollBy({ left: -270, behavior: 'smooth' });
+        // Configuración real de Firebase (compatible con Google Sites)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCCvf82jrfEzs82FrhPbkKMCdYcOqGvbdE",
+            authDomain: "votacion-de-premios-respeto.firebaseapp.com",
+            projectId: "votacion-de-premios-respeto",
+            storageBucket: "votacion-de-premios-respeto.firebasestorage.app",
+            messagingSenderId: "644068831019",
+            appId: "1:644068831019:web:5b017901f8660f0bf21f6e",
+            measurementId: "G-LH24LE3NFZ"
+        };
+
+        const VOTES_COLLECTION = "votos_premios_respeto_2026";
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // UI Elements
+        const form = document.getElementById('votingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const notification = document.getElementById('notification');
+        const notifText = document.getElementById('notif-text');
+        const loadingState = document.getElementById('loadingState');
+        const leaderboardContainer = document.getElementById('leaderboardContainer');
+        const leaderboardBody = document.getElementById('leaderboardBody');
+        const emptyState = document.getElementById('emptyState');
+
+        // New UI Elements for Admin & Success State
+        const mainContainer = document.getElementById('mainContainer');
+        const leaderboardSection = document.getElementById('leaderboardSection');
+        const gkLeaderboardBody = document.getElementById('gkLeaderboardBody');
+        const puskasLeaderboardBody = document.getElementById('puskasLeaderboardBody');
+        const erradoLeaderboardBody = document.getElementById('erradoLeaderboardBody');
+        const totalVotersCount = document.getElementById('totalVotersCount');
+        const votesDetailList = document.getElementById('votesDetailList');
+        const askResetBtn = document.getElementById('askResetBtn');
+        const confirmResetBox = document.getElementById('confirmResetBox');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+        const voteSuccess = document.getElementById('voteSuccess');
+        const voteAgainBtn = document.getElementById('voteAgainBtn');
+        const adminModal = document.getElementById('adminModal');
+        const adminPassword = document.getElementById('adminPassword');
+        const loginAdminBtn = document.getElementById('loginAdminBtn');
+        const cancelAdminBtn = document.getElementById('cancelAdminBtn');
+        const adminTrigger = document.getElementById('adminTrigger');
+
+        let currentUser = null;
+        let isAdminViewVisible = false;
+
+        // Utility: Show custom notification
+        function showNotification(msg, type = 'error') {
+            notifText.textContent = msg;
+            notification.className = `absolute top-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-md z-50 p-4 text-center font-bold tracking-wider rounded border shadow-2xl transition-all duration-300 ${
+                type === 'error' 
+                    ? 'bg-red-900 border-red-500 text-white' 
+                    : 'bg-green-900 border-green-500 text-white'
+            }`;
+            
+            // Auto hide after 3.5 seconds
+            setTimeout(() => {
+                notification.classList.add('opacity-0', '-translate-y-full');
+                setTimeout(() => {
+                    notification.classList.add('hidden');
+                    notification.classList.remove('opacity-0', '-translate-y-full');
+                }, 300);
+            }, 3500);
+        }
+
+        // Utility: Format Name (Capitalize first letters for display)
+        function formatName(name) {
+            return name.trim().toLowerCase().replace(/\b\w/g, s => s.toUpperCase());
+        }
+
+        // Authentication Flow
+        async function authenticate() {
+            try {
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+                setupLeaderboardListener();
+            } catch (error) {
+                console.error("Auth Error:", error);
+                showNotification("Error de conexión. Recarga la página.");
+            }
+        }
+
+        // Listen to votes and compute leaderboard
+        let latestVoteDocIds = [];
+
+        function setupLeaderboardListener() {
+            if (!currentUser) return;
+
+            const votesRef = collection(db, VOTES_COLLECTION);
+
+            onSnapshot(votesRef, (snapshot) => {
+                loadingState.classList.add('hidden');
+                leaderboardContainer.classList.remove('hidden');
+
+                latestVoteDocIds = [];
+                totalVotersCount.textContent = snapshot.size;
+
+                if (snapshot.empty) {
+                    emptyState.classList.remove('hidden');
+                    leaderboardBody.innerHTML = '';
+                    gkLeaderboardBody.innerHTML = '';
+                    puskasLeaderboardBody.innerHTML = '';
+                    erradoLeaderboardBody.innerHTML = '';
+                    votesDetailList.innerHTML = '<p class="text-xs text-neutral-600 uppercase tracking-wider">Sin votos registrados aún.</p>';
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                
+                // Aggregate scores
+                const scoresMap = {};
+                const gkScoresMap = {};
+                const puskasScoresMap = {};
+                const erradoScoresMap = {};
+                const individualVotes = [];
+
+                snapshot.forEach(docSnap => {
+                    latestVoteDocIds.push(docSnap.id);
+                    const voteData = docSnap.data();
+                    individualVotes.push(voteData);
+                    
+                    // Vote count aggregators helper
+                    const addVote = (map, playerName) => {
+                        if (!playerName) return;
+                        const key = playerName.trim().toLowerCase();
+                        if (key !== '') {
+                            if (!map[key]) {
+                                map[key] = { name: formatName(playerName), votes: 0 };
+                            }
+                            map[key].votes += 1;
+                        }
+                    };
+
+                    addVote(gkScoresMap, voteData.arquero);
+                    addVote(puskasScoresMap, voteData.puskas);
+                    addVote(erradoScoresMap, voteData.errado);
+
+                    const addPoints = (playerName, points) => {
+                        if (!playerName) return;
+                        const key = playerName.trim().toLowerCase();
+                        if (key === '') return;
+
+                        if (!scoresMap[key]) {
+                            scoresMap[key] = {
+                                name: formatName(playerName),
+                                points: 0,
+                                firstPlaces: 0
+                            };
+                        }
+                        scoresMap[key].points += points;
+                        if (points === 5) scoresMap[key].firstPlaces += 1;
+                    };
+
+                    addPoints(voteData.pos1, 5);
+                    addPoints(voteData.pos2, 4);
+                    addPoints(voteData.pos3, 3);
+                    addPoints(voteData.pos4, 2);
+                    addPoints(voteData.pos5, 1);
+                });
+
+                // Render individual vote breakdown for admin
+                individualVotes.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                votesDetailList.innerHTML = '';
+                individualVotes.forEach(v => {
+                    const item = document.createElement('div');
+                    item.className = 'bg-neutral-950 border border-neutral-800 rounded p-2.5 text-xs';
+                    item.innerHTML = `
+                        <div class="flex justify-between items-center text-yellow-500 font-bold uppercase tracking-wider mb-1">
+                            <span>🗳️ ${v.voterName || 'Anónimo'}</span>
+                            <span class="text-neutral-500 font-normal">🧤 ${v.arquero || '-'} | 🚀 ${v.puskas || '-'} | ❌ ${v.errado || '-'}</span>
+                        </div>
+                        <p class="text-neutral-300">
+                            <span class="text-yellow-500 font-bold">1°</span> ${v.pos1 || '-'} · 
+                            <span class="text-neutral-400 font-bold">2°</span> ${v.pos2 || '-'} · 
+                            <span class="text-orange-500 font-bold">3°</span> ${v.pos3 || '-'} · 
+                            <span class="text-neutral-500 font-bold">4°</span> ${v.pos4 || '-'} · 
+                            <span class="text-neutral-500 font-bold">5°</span> ${v.pos5 || '-'}
+                        </p>
+                    `;
+                    votesDetailList.appendChild(item);
+                });
+
+                // Convert map to array and sort
+                // Sort by points DESC, then by first places DESC, then alphabetical
+                const leaderboard = Object.values(scoresMap).sort((a, b) => {
+                    if (b.points !== a.points) return b.points - a.points;
+                    if (b.firstPlaces !== a.firstPlaces) return b.firstPlaces - a.firstPlaces;
+                    return a.name.localeCompare(b.name);
+                });
+
+                const gkLeaderboard = Object.values(gkScoresMap).sort((a, b) => {
+                    if (b.votes !== a.votes) return b.votes - a.votes;
+                    return a.name.localeCompare(b.name);
+                });
+
+                const puskasLeaderboard = Object.values(puskasScoresMap).sort((a, b) => {
+                    if (b.votes !== a.votes) return b.votes - a.votes;
+                    return a.name.localeCompare(b.name);
+                });
+
+                const erradoLeaderboard = Object.values(erradoScoresMap).sort((a, b) => {
+                    if (b.votes !== a.votes) return b.votes - a.votes;
+                    return a.name.localeCompare(b.name);
+                });
+
+                renderLeaderboard(leaderboard);
+                renderSimpleLeaderboard(gkLeaderboardBody, gkLeaderboard);
+                renderSimpleLeaderboard(puskasLeaderboardBody, puskasLeaderboard);
+                renderSimpleLeaderboard(erradoLeaderboardBody, erradoLeaderboard);
+
+            }, (error) => {
+                console.error("Firebase Snapshot Error:", error);
+                showNotification("Error obteniendo los resultados.");
+            });
+        }
+
+        function renderLeaderboard(leaderboardData) {
+            leaderboardBody.innerHTML = '';
+
+            leaderboardData.forEach((player, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-neutral-800 table-row-hover transition-colors';
+                
+                // Medals for top 3
+                let rankDisplay = `<span class="text-neutral-500 font-bold">${index + 1}</span>`;
+                if (index === 0) rankDisplay = `<span class="text-yellow-500 text-xl text-shadow-md">🥇</span>`;
+                if (index === 1) rankDisplay = `<span class="text-neutral-300 text-xl">🥈</span>`;
+                if (index === 2) rankDisplay = `<span class="text-orange-700 text-xl">🥉</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-4 px-2 text-center">${rankDisplay}</td>
+                    <td class="py-4 px-2 font-bold text-lg tracking-wide ${index === 0 ? 'text-yellow-500' : 'text-white'}">
+                        ${player.name}
+                        ${player.firstPlaces > 0 ? `<span class="text-xs text-neutral-500 block -mt-1 font-normal capitalize">${player.firstPlaces} voto(s) 1er pto</span>` : ''}
+                    </td>
+                    <td class="py-4 px-2 text-right">
+                        <span class="bg-neutral-800 text-yellow-500 px-3 py-1 rounded font-bold border border-neutral-700 inline-block min-w-[3rem] text-center">
+                            ${player.points}
+                        </span>
+                    </td>
+                `;
+                leaderboardBody.appendChild(tr);
+            });
+        }
+
+        function renderSimpleLeaderboard(tbodyElement, leaderboardData) {
+            tbodyElement.innerHTML = '';
+
+            leaderboardData.forEach((player, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-neutral-800 table-row-hover transition-colors';
+                
+                let rankDisplay = `<span class="text-neutral-500 font-bold">${index + 1}</span>`;
+                if (index === 0) rankDisplay = `<span class="text-yellow-500 text-xl text-shadow-md">🥇</span>`;
+                if (index === 1) rankDisplay = `<span class="text-neutral-300 text-xl">🥈</span>`;
+                if (index === 2) rankDisplay = `<span class="text-orange-700 text-xl">🥉</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-4 px-2 text-center">${rankDisplay}</td>
+                    <td class="py-4 px-2 font-bold text-lg tracking-wide ${index === 0 ? 'text-yellow-500' : 'text-white'}">
+                        ${player.name}
+                    </td>
+                    <td class="py-4 px-2 text-right">
+                        <span class="bg-neutral-800 text-yellow-500 px-3 py-1 rounded font-bold border border-neutral-700 inline-block min-w-[3rem] text-center">
+                            ${player.votes}
+                        </span>
+                    </td>
+                `;
+                tbodyElement.appendChild(tr);
+            });
+        }
+
+        // Handle Form Submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!currentUser) {
+                showNotification("Aún conectando al servidor...");
+                return;
+            }
+
+            const voterName = document.getElementById('voterName').value.trim();
+            const arquero = document.getElementById('arquero').value.trim();
+            const puskas = document.getElementById('puskas').value.trim();
+            const errado = document.getElementById('errado').value.trim();
+            const pos1 = document.getElementById('pos1').value.trim();
+            const pos2 = document.getElementById('pos2').value.trim();
+            const pos3 = document.getElementById('pos3').value.trim();
+            const pos4 = document.getElementById('pos4').value.trim();
+            const pos5 = document.getElementById('pos5').value.trim();
+
+            if (!voterName) {
+                showNotification("¡Identifícate primero!");
+                return;
+            }
+
+            // Validate no duplicate votes from a single user
+            const votes = [pos1, pos2, pos3, pos4, pos5];
+            const lowerVotes = votes.map(v => v.toLowerCase()).filter(v => v !== '');
+            const uniqueVotes = new Set(lowerVotes);
+
+            if (lowerVotes.length !== uniqueVotes.size) {
+                showNotification("No puedes votar a la misma persona más de una vez.");
+                return;
+            }
+
+            // Prepare payload
+            const voteData = {
+                voterName: formatName(voterName),
+                arquero: arquero,
+                puskas: puskas,
+                errado: errado,
+                pos1: pos1,
+                pos2: pos2,
+                pos3: pos3,
+                pos4: pos4,
+                pos5: pos5,
+                timestamp: Date.now()
+            };
+
+                // Save vote using normalized voter name as document ID so re-voting updates it
+                const docId = voterName.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const docRef = doc(db, VOTES_COLLECTION, docId);
+                
+                await setDoc(docRef, voteData);
+
+                // Guardar marca local de forma segura para Google Sites sandbox
+                try {
+                    localStorage.setItem('premios_respeto_2026_votado', voterName);
+                } catch (storageErr) {
+                    console.warn("localStorage no disponible en este iframe:", storageErr);
+                }
+                
+                showNotification("¡Voto registrado con éxito!", 'success');
+                
+                // Show success UI and hide form
+                form.classList.add('hidden');
+                voteSuccess.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Write Error:", error);
+                showNotification("Error al guardar el voto.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'FIGHT! (Votar)';
+            }
+        });
+
+        // Allow user to vote again or correct vote
+        voteAgainBtn.addEventListener('click', () => {
+            voteSuccess.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+
+        // Admin Access Logic
+        adminTrigger.addEventListener('click', () => {
+            if (isAdminViewVisible) return; // Already logged in
+            adminModal.classList.remove('hidden');
+            adminPassword.value = '';
+            setTimeout(() => adminPassword.focus(), 100);
+        });
+
+        cancelAdminBtn.addEventListener('click', () => {
+            adminModal.classList.add('hidden');
+        });
+
+        loginAdminBtn.addEventListener('click', () => {
+            if (adminPassword.value === 'respeto') {
+                adminModal.classList.add('hidden');
+                
+                // Unhide leaderboard & adjust layout
+                leaderboardSection.classList.remove('hidden');
+                leaderboardSection.classList.add('flex');
+                
+                mainContainer.classList.remove('max-w-xl');
+                mainContainer.classList.add('max-w-6xl', 'lg:grid-cols-2');
+                
+                isAdminViewVisible = true;
+                showNotification("Acceso concedido. Mostrando resultados.", "success");
+            } else {
+                showNotification("Contraseña incorrecta", "error");
+            }
+        });
+
+        adminPassword.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginAdminBtn.click();
+        });
+
+        // Admin Reset Votes Flow (Inline Confirmation)
+        askResetBtn.addEventListener('click', () => {
+            confirmResetBox.classList.remove('hidden');
+        });
+
+        cancelResetBtn.addEventListener('click', () => {
+            confirmResetBox.classList.add('hidden');
+        });
+
+        confirmResetBtn.addEventListener('click', async () => {
+            if (!currentUser || !isAdminViewVisible) return;
+            confirmResetBtn.disabled = true;
+            confirmResetBtn.textContent = 'Borrando...';
+            try {
+                const deletePromises = latestVoteDocIds.map(id =>
+                    deleteDoc(doc(db, VOTES_COLLECTION, id))
+                );
+                await Promise.all(deletePromises);
+                confirmResetBox.classList.add('hidden');
+                showNotification("Votación reiniciada correctamente.", "success");
+            } catch (error) {
+                console.error("Reset Error:", error);
+                showNotification("Error al reiniciar los votos.", "error");
+            } finally {
+                confirmResetBtn.disabled = false;
+                confirmResetBtn.textContent = 'Sí, Borrar Todo';
+            }
+        });
+
+        // Boot
+        authenticate();
+
+    </script>
+</body>
+</html>
