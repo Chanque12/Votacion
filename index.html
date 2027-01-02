@@ -31,6 +31,11 @@
             box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
         }
 
+        .mk-input option:disabled {
+            color: #525252;
+            background-color: #0a0a0a;
+        }
+
         .mk-btn {
             background: linear-gradient(45deg, #ca8a04, #eab308);
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
@@ -211,42 +216,34 @@
             </div>
 
             <form id="votingForm" onsubmit="return false;" class="space-y-6">
-                <!-- User ID -->
+                <!-- Nombre del votante (texto libre) -->
                 <div>
-                    <label class="block text-neutral-400 mb-1 uppercase tracking-wider text-sm">¿Quién sos?</label>
-                    <select id="voterName" required class="mk-input w-full p-3 text-lg rounded">
-                        <option value="" disabled selected>Selecciona tu nombre...</option>
-                        <option value="Agusan">Agusan</option>
-                        <option value="Angel">Angel</option>
-                        <option value="Aquiles">Aquiles</option>
-                        <option value="Chris">Chris</option>
-                        <option value="Cuchu">Cuchu</option>
-                        <option value="Delirio">Delirio</option>
-                        <option value="Facu">Facu</option>
-                        <option value="Fede">Fede</option>
-                        <option value="Fran">Fran</option>
-                        <option value="Manu">Manu</option>
-                        <option value="Mati vila">Mati vila</option>
-                        <option value="Mati Vildosa">Mati Vildosa</option>
-                        <option value="Maxi">Maxi</option>
-                        <option value="Nacho">Nacho</option>
-                        <option value="Prepu">Prepu</option>
-                    </select>
+                    <label for="voterName" class="block text-neutral-400 mb-1 uppercase tracking-wider text-sm">¿Quién sos?</label>
+                    <input 
+                        type="text" 
+                        id="voterName" 
+                        required 
+                        placeholder="Escribí tu nombre..." 
+                        autocomplete="off"
+                        class="mk-input w-full p-3 text-lg rounded"
+                    >
                 </div>
 
-                <!-- 1. Arquero del Año -->
+                <!-- 1. Guante de Oro (Arquero del Año) -->
                 <div class="space-y-4 pt-4 border-t border-neutral-800">
                     <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
-                        <span>🧤</span> Arquero del Año
+                        <span>🧤</span> Guante de Oro (Arquero del Año)
                     </h4>
-                    
-                    <!-- Video Placeholder para Arquero (reemplazar este div por tu iframe de YouTube) -->
-                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Video de Arqueros<br>Iframe YouTube</p>
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1i_K_xaKtrVwPUG2xZJWQazILW-hlyOYE/preview" 
+                            class="w-full h-full border-0" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            loading="lazy"
+                            title="Video Guante de Oro"
+                        ></iframe>
                     </div>
-
                     <div>
                         <select id="arquero" required class="mk-input w-full p-3 text-lg rounded">
                             <option value="" disabled selected>Selecciona al mejor arquero...</option>
@@ -265,14 +262,16 @@
                     <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
                         <span>🚀</span> Premio Puskas (Mejor Gol)
                     </h4>
-                    
-                    <!-- Video Placeholder para Puskas -->
-                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Mejores Goles<br>Iframe YouTube</p>
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1OU7I3AdYed8s6CbjSlVRs1p8c_F233fJ/preview" 
+                            class="w-full h-full border-0" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            loading="lazy"
+                            title="Video Premio Puskas"
+                        ></iframe>
                     </div>
-
                     <div>
                         <select id="puskas" required class="mk-input w-full p-3 text-lg rounded">
                             <option value="" disabled selected>Selecciona el mejor gol...</option>
@@ -300,14 +299,16 @@
                     <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
                         <span>❌</span> El Errado del Año
                     </h4>
-                    
-                    <!-- Video Placeholder para Errado -->
-                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded flex flex-col items-center justify-center relative overflow-hidden group mb-3 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <div class="absolute inset-0 bg-yellow-500/5 transition-opacity group-hover:bg-yellow-500/10"></div>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-neutral-600 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <p class="text-neutral-500 text-xs font-bold uppercase tracking-widest z-10 text-center">Peores Errados<br>Iframe YouTube</p>
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1rrDxRrNsb_uEcKMB75clByzoxr9gM1BR/preview" 
+                            class="w-full h-full border-0" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            loading="lazy"
+                            title="Video El Errado del Año"
+                        ></iframe>
                     </div>
-
                     <div>
                         <select id="errado" required class="mk-input w-full p-3 text-lg rounded">
                             <option value="" disabled selected>Selecciona el peor errado...</option>
@@ -330,16 +331,93 @@
                     </div>
                 </div>
 
-                <!-- 4. Balón de Oro (Top 5) - ABAJO DEL TODO -->
+                <!-- 4. Mejor Festejo -->
                 <div class="space-y-4 pt-4 border-t border-neutral-800">
-                    <p class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>🎉</span> Mejor Festejo
+                    </h4>
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1aC1mXVMjQ0lEVTlQYsc4XkFJg4KKw_ZB/preview" 
+                            class="w-full h-full border-0" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            loading="lazy"
+                            title="Video Mejor Festejo"
+                        ></iframe>
+                    </div>
+                    <div>
+                        <select id="festejo" required class="mk-input w-full p-3 text-lg rounded">
+                            <option value="" disabled selected>Selecciona el mejor festejo...</option>
+                            <option value="Agusan">Agusan</option>
+                            <option value="Angel">Angel</option>
+                            <option value="Aquiles">Aquiles</option>
+                            <option value="Chris">Chris</option>
+                            <option value="Cuchu">Cuchu</option>
+                            <option value="Delirio">Delirio</option>
+                            <option value="Facu">Facu</option>
+                            <option value="Fede">Fede</option>
+                            <option value="Fran">Fran</option>
+                            <option value="Manu">Manu</option>
+                            <option value="Mati vila">Mati vila</option>
+                            <option value="Mati Vildosa">Mati Vildosa</option>
+                            <option value="Maxi">Maxi</option>
+                            <option value="Nacho">Nacho</option>
+                            <option value="Prepu">Prepu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 5. Peor Gol en Contra -->
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <h4 class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span>💀</span> Peor Gol en Contra
+                    </h4>
+                    <div class="w-full aspect-video bg-black border border-neutral-700 rounded overflow-hidden shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1mP7mY9tjzmm_yXPG0Y-tY4R16L-nghrZ/preview" 
+                            class="w-full h-full border-0" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            loading="lazy"
+                            title="Video Peor Gol en Contra"
+                        ></iframe>
+                    </div>
+                    <div>
+                        <select id="golEnContra" required class="mk-input w-full p-3 text-lg rounded">
+                            <option value="" disabled selected>Selecciona el peor gol en contra...</option>
+                            <option value="Agusan">Agusan</option>
+                            <option value="Angel">Angel</option>
+                            <option value="Aquiles">Aquiles</option>
+                            <option value="Chris">Chris</option>
+                            <option value="Cuchu">Cuchu</option>
+                            <option value="Delirio">Delirio</option>
+                            <option value="Facu">Facu</option>
+                            <option value="Fede">Fede</option>
+                            <option value="Fran">Fran</option>
+                            <option value="Manu">Manu</option>
+                            <option value="Mati vila">Mati vila</option>
+                            <option value="Mati Vildosa">Mati Vildosa</option>
+                            <option value="Maxi">Maxi</option>
+                            <option value="Nacho">Nacho</option>
+                            <option value="Prepu">Prepu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 6. Balón de Oro (Top 5) - ABAJO DEL TODO -->
+                <div class="space-y-4 pt-4 border-t border-neutral-800">
+                    <p class="text-yellow-500 font-bold text-lg uppercase tracking-widest mb-1 flex items-center gap-2">
                         <span>🏆</span> Balón de Oro — Tus 5 Nominados
+                    </p>
+                    <p class="text-neutral-500 text-xs uppercase tracking-wider mb-3">
+                        No podés repetir el mismo jugador en dos puestos.
                     </p>
                     
                     <div class="flex items-center gap-3">
                         <div class="bg-yellow-500 text-black font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">1</div>
                         <div class="flex-grow">
-                            <select id="pos1" required class="mk-input w-full p-3 rounded">
+                            <select id="pos1" required class="mk-input w-full p-3 rounded balon-select">
                                 <option value="" disabled selected>1er Puesto (5 pts)</option>
                                 <option value="Agusan">Agusan</option>
                                 <option value="Angel">Angel</option>
@@ -363,7 +441,7 @@
                     <div class="flex items-center gap-3">
                         <div class="bg-neutral-300 text-black font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">2</div>
                         <div class="flex-grow">
-                            <select id="pos2" required class="mk-input w-full p-3 rounded">
+                            <select id="pos2" required class="mk-input w-full p-3 rounded balon-select">
                                 <option value="" disabled selected>2do Puesto (4 pts)</option>
                                 <option value="Agusan">Agusan</option>
                                 <option value="Angel">Angel</option>
@@ -387,7 +465,7 @@
                     <div class="flex items-center gap-3">
                         <div class="bg-orange-700 text-white font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl">3</div>
                         <div class="flex-grow">
-                            <select id="pos3" required class="mk-input w-full p-3 rounded">
+                            <select id="pos3" required class="mk-input w-full p-3 rounded balon-select">
                                 <option value="" disabled selected>3er Puesto (3 pts)</option>
                                 <option value="Agusan">Agusan</option>
                                 <option value="Angel">Angel</option>
@@ -411,7 +489,7 @@
                     <div class="flex items-center gap-3">
                         <div class="bg-neutral-800 text-neutral-400 font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl border border-neutral-700">4</div>
                         <div class="flex-grow">
-                            <select id="pos4" required class="mk-input w-full p-3 rounded">
+                            <select id="pos4" required class="mk-input w-full p-3 rounded balon-select">
                                 <option value="" disabled selected>4to Puesto (2 pts)</option>
                                 <option value="Agusan">Agusan</option>
                                 <option value="Angel">Angel</option>
@@ -435,7 +513,7 @@
                     <div class="flex items-center gap-3">
                         <div class="bg-neutral-800 text-neutral-400 font-bold w-10 h-10 flex items-center justify-center rounded-sm shrink-0 text-xl border border-neutral-700">5</div>
                         <div class="flex-grow">
-                            <select id="pos5" required class="mk-input w-full p-3 rounded">
+                            <select id="pos5" required class="mk-input w-full p-3 rounded balon-select">
                                 <option value="" disabled selected>5to Puesto (1 pt)</option>
                                 <option value="Agusan">Agusan</option>
                                 <option value="Angel">Angel</option>
@@ -464,7 +542,7 @@
         </section>
 
         <!-- Right Column: Leaderboard (Solo Admin) -->
-        <section id="leaderboardSection" class="hidden mk-border p-6 md:p-8 bg-neutral-900 rounded-lg flex-col max-h-[850px]">
+        <section id="leaderboardSection" class="hidden mk-border p-6 md:p-8 bg-neutral-900 rounded-lg flex-col max-h-[1100px]">
             <div class="flex justify-between items-end border-b border-neutral-800 pb-2 mb-4">
                 <h3 class="text-3xl font-bold text-yellow-500 uppercase">
                     Ranking Oficial
@@ -499,10 +577,10 @@
                     </table>
                 </div>
 
-                <!-- Arquero del Año -->
+                <!-- Guante de Oro -->
                 <div class="mb-8">
                     <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
-                        <span class="text-2xl">🧤</span> Mejor Arquero
+                        <span class="text-2xl">🧤</span> Guante de Oro
                     </h4>
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -550,6 +628,40 @@
                     </table>
                 </div>
 
+                <!-- Mejor Festejo -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">🎉</span> Mejor Festejo
+                    </h4>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Jugador</th>
+                                <th class="py-3 px-2 text-right">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="festejoLeaderboardBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Peor Gol en Contra -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-bold text-white uppercase mb-3 border-b border-neutral-700 pb-2 text-center tracking-widest flex items-center justify-center gap-2">
+                        <span class="text-2xl">💀</span> Peor Gol en Contra
+                    </h4>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-neutral-500 uppercase tracking-widest text-sm border-b-2 border-neutral-800">
+                                <th class="py-3 px-2 w-16 text-center">Pos</th>
+                                <th class="py-3 px-2">Jugador</th>
+                                <th class="py-3 px-2 text-right">Votos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="golEnContraLeaderboardBody"></tbody>
+                    </table>
+                </div>
+
                 <!-- Detalle de Votos y Reinicio -->
                 <div id="adminControlsSection" class="pt-6 border-t-2 border-neutral-800">
                     <div class="flex items-center justify-between mb-3">
@@ -575,7 +687,7 @@
                         </div>
                     </div>
 
-                    <div id="votesDetailList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                    <div id="votesDetailList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
                 </div>
                 
                 <div id="emptyState" class="hidden text-center text-neutral-500 mt-10 uppercase tracking-widest">
@@ -799,7 +911,32 @@
         renderPlayerCards();
 
         // =========================================================================
-        // TU CONFIGURACIÓN REAL DE FIREBASE
+        // BLOQUEO EN TIEMPO REAL DE REPETIDOS EN EL BALÓN DE ORO
+        // =========================================================================
+        const balonSelectIds = ['pos1', 'pos2', 'pos3', 'pos4', 'pos5'];
+        const balonSelects = balonSelectIds.map(id => document.getElementById(id));
+
+        function actualizarOpcionesBalon() {
+            const elegidos = balonSelects
+                .map(sel => sel.value)
+                .filter(val => val !== '');
+
+            balonSelects.forEach(selectActual => {
+                const valorActual = selectActual.value;
+                Array.from(selectActual.options).forEach(option => {
+                    if (option.value === '') return;
+                    const yaElegidoEnOtro = elegidos.includes(option.value) && option.value !== valorActual;
+                    option.disabled = yaElegidoEnOtro;
+                });
+            });
+        }
+
+        balonSelects.forEach(sel => {
+            sel.addEventListener('change', actualizarOpcionesBalon);
+        });
+
+        // =========================================================================
+        // CONFIGURACIÓN DE FIREBASE
         // =========================================================================
         const firebaseConfig = {
             apiKey: "AIzaSyCCvf82jrfEzs82FrhPbkKMCdYcOqGvbdE",
@@ -831,6 +968,8 @@
         const gkLeaderboardBody = document.getElementById('gkLeaderboardBody');
         const puskasLeaderboardBody = document.getElementById('puskasLeaderboardBody');
         const erradoLeaderboardBody = document.getElementById('erradoLeaderboardBody');
+        const festejoLeaderboardBody = document.getElementById('festejoLeaderboardBody');
+        const golEnContraLeaderboardBody = document.getElementById('golEnContraLeaderboardBody');
         const totalVotersCount = document.getElementById('totalVotersCount');
         const votesDetailList = document.getElementById('votesDetailList');
         const askResetBtn = document.getElementById('askResetBtn');
@@ -894,6 +1033,8 @@
                     gkLeaderboardBody.innerHTML = '';
                     puskasLeaderboardBody.innerHTML = '';
                     erradoLeaderboardBody.innerHTML = '';
+                    festejoLeaderboardBody.innerHTML = '';
+                    golEnContraLeaderboardBody.innerHTML = '';
                     votesDetailList.innerHTML = '<p class="text-xs text-neutral-600 uppercase tracking-wider">Sin votos registrados aún.</p>';
                     return;
                 }
@@ -903,6 +1044,8 @@
                 const gkScoresMap = {};
                 const puskasScoresMap = {};
                 const erradoScoresMap = {};
+                const festejoScoresMap = {};
+                const golEnContraScoresMap = {};
                 const individualVotes = [];
 
                 snapshot.forEach(docSnap => {
@@ -922,6 +1065,8 @@
                     addVote(gkScoresMap, voteData.arquero);
                     addVote(puskasScoresMap, voteData.puskas);
                     addVote(erradoScoresMap, voteData.errado);
+                    addVote(festejoScoresMap, voteData.festejo);
+                    addVote(golEnContraScoresMap, voteData.golEnContra);
 
                     const addPoints = (playerName, points) => {
                         if (!playerName) return;
@@ -947,9 +1092,9 @@
                     const item = document.createElement('div');
                     item.className = 'bg-neutral-950 border border-neutral-800 rounded p-2.5 text-xs';
                     item.innerHTML = `
-                        <div class="flex justify-between items-center text-yellow-500 font-bold uppercase tracking-wider mb-1">
+                        <div class="flex flex-wrap justify-between items-center gap-1 text-yellow-500 font-bold uppercase tracking-wider mb-1">
                             <span>🗳️ ${v.voterName || 'Anónimo'}</span>
-                            <span class="text-neutral-500 font-normal">🧤 ${v.arquero || '-'} | 🚀 ${v.puskas || '-'} | ❌ ${v.errado || '-'}</span>
+                            <span class="text-neutral-500 font-normal">🧤 ${v.arquero || '-'} | 🚀 ${v.puskas || '-'} | ❌ ${v.errado || '-'} | 🎉 ${v.festejo || '-'} | 💀 ${v.golEnContra || '-'}</span>
                         </div>
                         <p class="text-neutral-300">
                             <span class="text-yellow-500 font-bold">1°</span> ${v.pos1 || '-'} · 
@@ -977,6 +1122,8 @@
                 renderSimpleLeaderboard(gkLeaderboardBody, sortSimple(gkScoresMap));
                 renderSimpleLeaderboard(puskasLeaderboardBody, sortSimple(puskasScoresMap));
                 renderSimpleLeaderboard(erradoLeaderboardBody, sortSimple(erradoScoresMap));
+                renderSimpleLeaderboard(festejoLeaderboardBody, sortSimple(festejoScoresMap));
+                renderSimpleLeaderboard(golEnContraLeaderboardBody, sortSimple(golEnContraScoresMap));
 
             }, (error) => {
                 console.error("Firebase Snapshot Error:", error);
@@ -1044,6 +1191,8 @@
             const arquero = document.getElementById('arquero').value.trim();
             const puskas = document.getElementById('puskas').value.trim();
             const errado = document.getElementById('errado').value.trim();
+            const festejo = document.getElementById('festejo').value.trim();
+            const golEnContra = document.getElementById('golEnContra').value.trim();
             const pos1 = document.getElementById('pos1').value.trim();
             const pos2 = document.getElementById('pos2').value.trim();
             const pos3 = document.getElementById('pos3').value.trim();
@@ -1051,7 +1200,7 @@
             const pos5 = document.getElementById('pos5').value.trim();
 
             if (!voterName) {
-                showNotification("¡Identifícate primero!");
+                showNotification("¡Escribí tu nombre primero!");
                 return;
             }
 
@@ -1067,6 +1216,8 @@
                 arquero,
                 puskas,
                 errado,
+                festejo,
+                golEnContra,
                 pos1,
                 pos2,
                 pos3,
